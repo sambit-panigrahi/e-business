@@ -1,0 +1,88 @@
+.form-container {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Title */
+.form-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* Form Card */
+.product-form {
+  width: 100%;
+  max-width: 500px;
+  background: #fffdf5;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+  border: 1px solid #ffe082;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+/* Inputs */
+.form-group input {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffd54f;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #fbc02d;
+  box-shadow: 0 0 0 3px rgba(251, 192, 45, 0.25);
+}
+
+/* Button */
+.submit-btn {
+  margin-top: 10px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #fbc02d;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #f9a825;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .product-form {
+    padding: 20px;
+  }
+
+  .form-title {
+    font-size: 22px;
+  }
+}
