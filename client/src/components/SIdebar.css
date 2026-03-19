@@ -109,3 +109,32 @@
     width: 220px;
   }
 }
+/* LOGOUT BUTTON */
+.logout-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #e53935;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+
+/* OPTIONAL: stick to bottom */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-menu {
+  flex: 1;
+}

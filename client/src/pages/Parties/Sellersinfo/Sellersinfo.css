@@ -20,7 +20,51 @@
   margin-top: 6px;
   border-radius: 2px;
 }
+.search-box {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
 
+.buyers-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.buyers-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.buyers-form button {
+  background: #facc15;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button {
+  margin-right: 5px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+button:first-child {
+  background: #4caf50;
+  color: white;
+}
+
+button:last-child {
+  background: #e53935;
+  color: white;
+}
 .sellers-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

@@ -1,9 +1,20 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
 const Sidebar = () => {
   const [openSection, setOpenSection] = useState(null);
+
+  const navigate = useNavigate();
+
+const handleLogout = () => {
+  // optional: clear auth data
+  localStorage.clear();
+
+  // redirect to login page
+  navigate("/");
+};
 
   const toggleSection = (section) => {
     setOpenSection(openSection === section ? null : section);
@@ -95,6 +106,10 @@ const Sidebar = () => {
         <NavLink to="/Settings" className="sidebar-link">
           Settings
         </NavLink>
+
+        <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
 
       </div>
     </aside>

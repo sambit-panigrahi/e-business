@@ -21,24 +21,24 @@ function Productform() {
     e.preventDefault();
 
     try {
-
-      const res = await fetch("http://localhost:5000/api/products",{
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json"
+      const res = await fetch("http://localhost:5000/api/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
         },
-        body:JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          price: Number(formData.price),
+          stock: Number(formData.stock)
+        })
       });
 
-      const data = await res.json();
-
-      if(res.ok){
+      if (res.ok) {
         alert("Product Added Successfully");
-      }else{
-        alert(data.message);
+        setFormData({ name: "", category: "", price: "", stock: "" });
       }
 
-    }catch(error){
+    } catch {
       alert("Server error");
     }
   };
@@ -49,53 +49,12 @@ function Productform() {
 
       <form onSubmit={handleSubmit} className="product-form">
 
-        <div className="form-group">
-          <label>Product Name</label>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter product name"
-            onChange={handleChange}
-            required
-          />
-        </div>
+        <input name="name" placeholder="Product Name" value={formData.name} onChange={handleChange} required />
+        <input name="category" placeholder="Category" value={formData.category} onChange={handleChange} required />
+        <input type="number" name="price" placeholder="Price" value={formData.price} onChange={handleChange} required />
+        <input type="number" name="stock" placeholder="Stock Quantity" value={formData.stock} onChange={handleChange} required />
 
-        <div className="form-group">
-          <label>Category</label>
-          <input
-            type="text"
-            name="category"
-            placeholder="Enter category"
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Price</label>
-          <input
-            type="number"
-            name="price"
-            placeholder="Enter price"
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Stock Quantity</label>
-          <input
-            type="number"
-            name="stock"
-            placeholder="Enter stock quantity"
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <button type="submit" className="submit-btn">
-          Add Product
-        </button>
+        <button type="submit">Add Product</button>
 
       </form>
     </div>

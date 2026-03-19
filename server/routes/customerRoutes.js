@@ -1,9 +1,16 @@
 import express from "express";
-import {addCustomer,getCustomers} from "../controllers/customerController.js";
+import {
+  getCustomers,
+  addCustomer,
+  deleteCustomer,
+  updateCustomer
+} from "../controllers/customerController.js";
 
-const router=express.Router();
+const router = express.Router();
 
-
-router.get("/",getCustomers);
+router.get("/", getCustomers);
+router.post("/", addCustomer);
+router.delete("/:id", deleteCustomer);
+router.put("/:id", updateCustomer);
 
 export default router;

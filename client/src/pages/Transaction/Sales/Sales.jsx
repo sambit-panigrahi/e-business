@@ -20,7 +20,7 @@ function Sales() {
       {
         label: "Sales Amount",
         data: sales.map(s => s.amount),
-        backgroundColor: ["#673AB7", "#03A9F4", "#FF5722"]
+        backgroundColor: ["#c2d830", "#82b80e", "#5a5941"]
       }
     ]
   };

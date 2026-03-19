@@ -45,7 +45,7 @@
 
 .buyers-card h4 {
   font-size: 14px;
-  color: #6b7280;
+  color: #000000;
 }
 
 .buyers-card h2 {
@@ -143,4 +143,62 @@ tr:hover {
   .buyers-table {
     padding: 18px;
   }
+}
+
+.buyers-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.buyers-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.buyers-form button {
+  background: #facc15;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.buyers-form button:hover {
+  background: #eab308;
+}
+.search-box {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.buyers-form button {
+  background: #facc15;
+}
+
+.buyers-form button:hover {
+  background: #eab308;
+}
+
+button {
+  margin-right: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:first-child {
+  background: #4caf50;
+  color: white;
+}
+
+button:last-child {
+  background: #e53935;
+  color: white;
 }

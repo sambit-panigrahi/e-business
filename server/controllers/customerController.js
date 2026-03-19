@@ -1,50 +1,63 @@
-// Get all customers
+import Customer from "../models/Customer.js";
+
+// GET
 export const getCustomers = async (req, res) => {
   try {
+    let customers = await Customer.find();
 
-    const customers = [
-      {
-        name: "Binay Traders",
-        phone: "9876543210",
-        city: "Bhubaneswar",
-        balance: 25000
-      },
-      {
-        name: "Raj Enterprises",
-        phone: "9123456780",
-        city: "Cuttack",
-        balance: 10000
-      },
-      {
-        name: "Sahoo Wholesalers",
-        phone: "9430001122",
-        city: "Puri",
-        balance: 15000
-      }
-    ];
+    if (customers.length === 0) {
+      await Customer.insertMany([
+        {
+          name: "Binay Traders",
+          phone: "9876543210",
+          email: "binay@gmail.com",
+          address: "Bhubaneswar",
+          balance: 25000
+        },
+        {
+          name: "Raj Enterprises",
+          phone: "9123456780",
+          email: "raj@gmail.com",
+          address: "Cuttack",
+          balance: 10000
+        },
+        {
+          name: "Sahoo Wholesalers",
+          phone: "9430001122",
+          email: "sahoo@gmail.com",
+          address: "Puri",
+          balance: 15000
+        }
+      ]);
 
-    res.status(200).json(customers);
+      customers = await Customer.find();
+    }
 
-  } catch (error) {
-    res.status(500).json({ message: "Error fetching customers" });
+    res.json(customers);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 };
 
-
-// Add new customer
+// ADD
 export const addCustomer = async (req, res) => {
-  try {
+  const newCustomer = new Customer(req.body);
+  await newCustomer.save();
+  res.json(newCustomer);
+};
 
-    const newCustomer = req.body;
+// DELETE
+export const deleteCustomer = async (req, res) => {
+  await Customer.findByIdAndDelete(req.params.id);
+  res.json({ message: "Deleted" });
+};
 
-    console.log("New Customer Added:", newCustomer);
-
-    res.status(201).json({
-      message: "Customer added successfully",
-      customer: newCustomer
-    });
-
-  } catch (error) {
-    res.status(500).json({ message: "Error adding customer" });
-  }
+// UPDATE
+export const updateCustomer = async (req, res) => {
+  const updated = await Customer.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }
+  );
+  res.json(updated);
 };

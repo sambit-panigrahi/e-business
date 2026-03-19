@@ -1,64 +1,54 @@
 .stock-container {
+  padding: 30px;
+  background: #f5f6f8;
   min-height: 100vh;
-  background: #ffffff;
-  padding: 40px 20px;
 }
 
 .page-title {
   font-size: 26px;
-  font-weight: 600;
-  margin-bottom: 30px;
-  color: #222;
+  margin-bottom: 25px;
 }
 
-/* Summary Cards */
+/* SUMMARY */
 .summary-section {
   display: flex;
   gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .summary-card {
   flex: 1;
-  min-width: 180px;
-  background: #fffdf5;
+  background: white;
   padding: 20px;
-  border-radius: 14px;
-  border: 1px solid #ffe082;
-  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .summary-card h4 {
-  font-size: 14px;
-  color: #555;
+  color: #777;
 }
 
 .summary-card p {
   font-size: 22px;
-  font-weight: 700;
-  margin-top: 8px;
-  color: #f9a825;
+  font-weight: bold;
+  color: #fbc02d;
 }
 
-/* Chart Box */
+/* CHART */
 .chart-box {
-  background: #fffdf5;
-  padding: 25px;
-  border-radius: 14px;
-  border: 1px solid #ffe082;
-  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
-  margin-bottom: 35px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
-/* Table */
+/* TABLE */
 .table-box {
-  background: #fffdf5;
-  padding: 25px;
-  border-radius: 14px;
-  border: 1px solid #ffe082;
-  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
-  overflow-x: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 table {
@@ -66,27 +56,45 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
+th {
+  background: #fbc02d;
   padding: 12px;
   text-align: left;
 }
 
-th {
-  background: #fff8e1;
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #fafafa;
+}
+
+/* BUTTON */
+button {
+  background: #e53935;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.chart-box h3 {
+  margin-bottom: 15px;
   font-weight: 600;
+  color: #333;
 }
 
-tr:nth-child(even) {
-  background: #fffdf5;
+/* Smooth card look */
+.chart-box {
+  transition: 0.3s;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .summary-section {
-    flex-direction: column;
-  }
-
-  .page-title {
-    font-size: 22px;
-  }
+.chart-box:hover {
+  transform: translateY(-3px);
+}
+.low-stock {
+  color: red;
+  font-weight: bold;
 }

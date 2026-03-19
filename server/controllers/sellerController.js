@@ -1,50 +1,65 @@
-// Get all sellers
+import Seller from "../models/Seller.js";
+
+// GET
 export const getSellers = async (req, res) => {
   try {
 
-    const sellers = [
-      {
-        name: "Asutosh Suppliers",
-        phone: "9871112233",
-        city: "Bhubaneswar",
-        due: 40000
-      },
-      {
-        name: "Maa Durga Traders",
-        phone: "9090909090",
-        city: "Cuttack",
-        due: 15000
-      },
-      {
-        name: "Krishna Distributors",
-        phone: "9888887777",
-        city: "Puri",
-        due: 22000
-      }
-    ];
+    let sellers = await Seller.find();
 
-    res.status(200).json(sellers);
+    if (sellers.length === 0) {
+      await Seller.insertMany([
+        {
+          name: "Asutosh Suppliers",
+          company: "Asutosh Pvt Ltd",
+          phone: "9871112233",
+          due: 40000
+        },
+        {
+          name: "Maa Durga Traders",
+          company: "Durga Group",
+          phone: "9090909090",
+          due: 15000
+        },
+        {
+          name: "Krishna Distributors",
+          company: "Krishna Pvt Ltd",
+          phone: "9888887777",
+          due: 22000
+        }
+      ]);
 
-  } catch (error) {
-    res.status(500).json({ message: "Error fetching sellers" });
+      sellers = await Seller.find();
+    }
+
+    res.json(sellers);
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 };
 
 
-// Add new seller
+// ADD
 export const addSeller = async (req, res) => {
-  try {
+  const newSeller = new Seller(req.body);
+  await newSeller.save();
+  res.json(newSeller);
+};
 
-    const newSeller = req.body;
 
-    console.log("New Seller Added:", newSeller);
+// DELETE
+export const deleteSeller = async (req, res) => {
+  await Seller.findByIdAndDelete(req.params.id);
+  res.json({ message: "Deleted" });
+};
 
-    res.status(201).json({
-      message: "Seller added successfully",
-      seller: newSeller
-    });
 
-  } catch (error) {
-    res.status(500).json({ message: "Error adding seller" });
-  }
+// UPDATE
+export const updateSeller = async (req, res) => {
+  const updated = await Seller.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }
+  );
+  res.json(updated);
 };

@@ -57,6 +57,44 @@
   box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
   overflow-x: auto;
 }
+.loan-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.loan-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.loan-form button {
+  background: #f9a825;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.loan-form button:hover {
+  background: #f57f17;
+}
+
+.delete-btn {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+}
 
 table {
   width: 100%;
